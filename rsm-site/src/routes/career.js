@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { FaGraduationCap, FaHammer, FaSuitcase, FaFile, FaStar } from 'react-icons/fa';
 import "./career.css";
 import useSwipe, { isCompactScreen, revealActive } from '../components/useSwipe';
+import DiagonalAccent from '../components/DiagonalAccent';
+import CardNav from '../components/CardNav';
 
 import bg from '../assets/bg.mp4';
 import haytham_sitting from '../assets/haytham_sitting.jpg';
@@ -92,13 +94,13 @@ const CAREER_DETAILS = {
     progress: '3/3',
     rows: [
       { index: '01', title: 'Academics', status: 'LV 5', value: 90 },
-      { index: '02', title: 'Charm', status: 'LV 4', value: 75 },
-      { index: '03', title: 'Courage', status: 'LV 4', value: 80 },
+      { index: '02', title: 'Charm', status: 'LV 3', value: 45 },
+      { index: '03', title: 'Courage', status: 'LV 4', value: 65 },
     ],
     bullets: [
-      'ACADEMICS: B.S. Computer Science, 3.60 GPA, 5x Dean’s List, and published research.',
-      'CHARM: Newspaper contributor, MSA graphic designer, and stakeholder-facing work at CarMax.',
-      'COURAGE: Hackathons, a clinical app in production, and a move into patent examination.',
+      'EXPRESSION: Enjoys working on creative and technical projects, trying new things, and meeting new people.',
+      'PHYSICAL: Former high school basketball and tennis player. Enjoys going on hikes, weight training, and staying active.',
+      'COURAGE: Participated in Hackathons, mastering how to read and write Arabic, and making a move into patent examination.',
     ],
   },
 };
@@ -144,7 +146,7 @@ function Career() {
     window.removeEventListener('keydown', handleNavigation);
     window.removeEventListener('wheel', handleNavigation);
   };
-}, [CAREER_ITEMS.length]);
+}, [navigate]);
 
   useSwipe(
     () => setActive((i) => Math.max(0, i - 1)),
@@ -162,6 +164,7 @@ function Career() {
   return (
     <div className="career-page">
       <video className="career-video" src={bg} autoPlay loop muted playsInline />
+      <DiagonalAccent label="Career" />
 
       <div className="career-overlay">
         <div className="career-stack" data-noswipe>
@@ -193,6 +196,8 @@ function Career() {
             </div>
           ))}
         </div>
+
+        <CardNav count={CAREER_ITEMS.length} active={active} onChange={setActive} />
 
         <div className={`career-detail-panel${mounted ? ' mounted' : ''}`}>
           <div className="career-detail-top" key={CAREER_ITEMS[active].id}>

@@ -8,6 +8,8 @@ import "./contact.css";
 import bg from '../assets/bg.mp4';
 import useTypewriter from '../components/useTypewriter';
 import useSwipe, { isCompactScreen, revealActive } from '../components/useSwipe';
+import DiagonalAccent from '../components/DiagonalAccent';
+import CardNav from '../components/CardNav';
 import logo from '../assets/jsr_hz.png';
 
 // shares the card/panel styles from projects.css; contact.css only holds overrides
@@ -91,7 +93,7 @@ const CONTACTS = [
     handle: '@haythamdepos',
     heading: 'DESIGN INSTAGRAM',
     category: 'DESIGN',
-    description: 'More graphic design work and posts over here.',
+    description: 'More graphic design work and posts over here. If you\'re on PC, type "HAYTHAM" for an easter egg.',
     url: 'https://www.instagram.com/haythamdepos/',
     display: 'instagram.com/haythamdepos',
     action: 'OPEN INSTAGRAM',
@@ -156,8 +158,8 @@ function Contact() {
 
       if (e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
         if (e.key.toLowerCase() === 'c') copyContact();
-        typedKeys.current = (typedKeys.current + e.key.toLowerCase()).slice(-6);
-        if (typedKeys.current === 'allout') {
+        typedKeys.current = (typedKeys.current + e.key.toLowerCase()).slice(-'haytham'.length);
+        if (typedKeys.current === 'haytham') {
           typedKeys.current = '';
           setAllOut(true);
         }
@@ -182,6 +184,7 @@ function Contact() {
   return (
     <div className="projects-page">
       <video className="projects-video" src={bg} autoPlay loop muted playsInline />
+      <DiagonalAccent label="Contact" />
 
       <div className="projects-overlay">
         <img src={logo} alt="Haytham Zaami logo" className="contact-logo" />
@@ -225,6 +228,8 @@ function Contact() {
             </div>
           ))}
         </div>
+
+        <CardNav count={CONTACTS.length} active={active} onChange={setActive} />
 
         <div className={`projects-detail-panel${mounted ? ' mounted' : ''}`}>
           <div key={contact.id} className="projects-detail-top">
@@ -280,7 +285,7 @@ function Contact() {
 
         {allOut && (
           <div className="contact-allout">
-            <div className="contact-allout-band">ALL-OUT ATTACK!</div>
+            <div className="contact-allout-band">HAYTHAM ATTACK!</div>
           </div>
         )}
 

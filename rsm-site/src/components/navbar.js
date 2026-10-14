@@ -11,7 +11,7 @@ const Navbar = () => {
           <li><Link to="/career">Career</Link></li>
           <li><Link to="/projects">Projects</Link></li>
           <li><Link to="/contact">Contact</Link></li>
-          <li><Link to="/extras">extras</Link></li>
+          <li><Link to="/aboutme">About Me</Link></li>
         </ul>
       </nav>
       <div className="hamburger">☰</div>

@@ -6,6 +6,8 @@ import "./projects.css";
 import bg from '../assets/bg.mp4';
 import useTypewriter from '../components/useTypewriter';
 import useSwipe, { isCompactScreen, revealActive } from '../components/useSwipe';
+import DiagonalAccent from '../components/DiagonalAccent';
+import CardNav from '../components/CardNav';
 import facial_app from '../assets/facial_app.jpg';
 import carmax from '../assets/carmax.png';
 import ragbot from '../assets/ragbot.jpg';
@@ -163,6 +165,7 @@ function Projects() {
   return (
     <div className="projects-page">
       <video className="projects-video" src={bg} autoPlay loop muted playsInline />
+      <DiagonalAccent label="Projects" />
 
       <div className="projects-overlay">
         {project.centerImage && (
@@ -210,6 +213,8 @@ function Projects() {
             </div>
           ))}
         </div>
+
+        <CardNav count={PROJECTS.length} active={active} onChange={setActive} />
 
         <div className={`projects-detail-panel${mounted ? ' mounted' : ''}`}>
           <div

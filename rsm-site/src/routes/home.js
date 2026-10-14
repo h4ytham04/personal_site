@@ -58,7 +58,7 @@ function Home() {
             <button onClick={() => navigate('/career')}>career</button>
             <button onClick={() => navigate('/projects')}>projects</button>
             <button onClick={() => navigate('/contact')}>contact</button>
-            <button onClick={() => navigate('/extras')}>extras</button>
+            <button onClick={() => navigate('/aboutme')}>about me</button>
         </div>
 
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import "./index.css";
-import {Routes, Route, useLocation } from "react-router-dom";
+import {Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Home from './routes/home';
 import Career from './routes/career';
 import Extras from './routes/extras';
@@ -42,7 +42,8 @@ function App() {
         <Route path="/career" element={<Career />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/extras" element={<Extras />} />
+        <Route path="/aboutme" element={<Extras />} />
+        <Route path="/extras" element={<Navigate to="/aboutme" replace />} />
       </Routes>
 
       <div className={`page-transition ${phase}`} aria-hidden="true">

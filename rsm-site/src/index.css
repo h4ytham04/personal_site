@@ -1,6 +1,17 @@
 /* bg color for all pages */
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap');
 
+/* All sizes are rem, so scaling the root scales the whole layout.
+   Designed at 2560px wide (16px root); 1920px wide lands at 12px. */
+html {
+  font-size: 16px;
+}
+@media (min-width: 901px) {
+  html {
+    font-size: clamp(12px, 0.625vw, 20px);
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -36,7 +47,7 @@ body {
   z-index: 1;
   max-width: 100%;
   max-height: 100%;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   pointer-events: auto;
   transition: filter 300ms ease;
   opacity: 0;
@@ -45,7 +56,7 @@ body {
 
 .home-image--hover {
   cursor: pointer;
-  filter: drop-shadow(0 4px 18px rgb(67, 95, 255));
+  filter: drop-shadow(0 0.25rem 1.125rem rgb(67, 95, 255));
 }
 
 @keyframes fadeIn {
@@ -62,7 +73,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 0.75rem;
   pointer-events: auto;
   opacity: 0;
   animation: buttonsFadeIn 1.2s ease-out 2.4s forwards;
@@ -72,7 +83,7 @@ body {
    (mirrored since our nav sits on the right edge instead of the left) */
 .home-buttons button {
   position: relative;
-  padding: 18px 14px 18px 120px;
+  padding: 1.125rem 0.875rem 1.125rem 7.5rem;
   border: none;
   outline: none;
   background: transparent;
@@ -81,7 +92,7 @@ body {
   font-weight: 400;
   font-size: 6.4rem;
   line-height: 0.9;
-  letter-spacing: 3px;
+  letter-spacing: 0.1875rem;
   text-transform: uppercase;
   color: #768ff6;
   transition: color 160ms ease;
@@ -90,7 +101,7 @@ body {
 .home-buttons button::before {
   content: '';
   position: absolute;
-  inset: 6px 0;
+  inset: 0.375rem 0;
   background: #2f3af0;
   clip-path: polygon(0% 6%, 90% 0%, 100% 45%, 92% 100%, 0% 92%);
   transform: scaleX(0);
@@ -105,9 +116,9 @@ body {
 .home-buttons button:nth-child(3)::before { clip-path: polygon(0% 4%, 88% 2%, 100% 48%, 94% 98%, 0% 94%); }
 .home-buttons button:nth-child(4)::before { clip-path: polygon(0% 8%, 92% 6%, 100% 52%, 90% 94%, 0% 90%); }
 
-.home-buttons button:nth-child(2) { margin-top: -6px; }
-.home-buttons button:nth-child(3) { margin-top: -10px; }
-.home-buttons button:nth-child(4) { margin-top: -4px; }
+.home-buttons button:nth-child(2) { margin-top: -0.375rem; }
+.home-buttons button:nth-child(3) { margin-top: -0.625rem; }
+.home-buttons button:nth-child(4) { margin-top: -0.25rem; }
 
 .home-buttons button:hover {
   color: #ffffff;
@@ -124,7 +135,7 @@ body {
 @keyframes buttonsFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-50%) translateX(28px);
+    transform: translateY(-50%) translateX(1.75rem);
   }
   to {
     opacity: 1;
@@ -135,12 +146,144 @@ body {
 ::-webkit-scrollbar {
   display: none;
 }
+
+/* diagonal slash accent shared by every page (see components/DiagonalAccent.js) */
+.diag-accent {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.diag-ghost {
+  position: absolute;
+  right: -2vw;
+  bottom: -4rem;
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  font-size: 26rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(125, 212, 252, 0.16);
+  transform: rotate(-8deg);
+}
+.diag-bar {
+  --off: 0rem;
+  position: absolute;
+  left: var(--x, 68%);
+  top: var(--y, 84%);
+  width: 300%;
+  height: 12rem;
+  transform: translate(-50%, -50%) rotate(-20deg) translateY(var(--off));
+  animation: diagIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.diag-bar--blue {
+  background: linear-gradient(90deg, rgba(47, 58, 240, 0.35) 0%, #2f3af0 40%, #2f3af0 100%);
+  opacity: 0.85;
+}
+.diag-bar--cyan {
+  --off: 7.5rem;
+  height: 2rem;
+  background: #7dd4fc;
+  opacity: 0.9;
+  animation-delay: 0.12s;
+}
+.diag-bar--thin {
+  --off: 10.5rem;
+  height: 0.5rem;
+  background: #fff;
+  opacity: 0.8;
+  animation-delay: 0.24s;
+}
+@media (max-width: 900px) {
+  .diag-ghost {
+    font-size: 12rem;
+  }
+}
+
+/* mobile prev / next control under the card strip (components/CardNav.js) */
+.card-nav {
+  display: none;
+}
+@media (max-width: 900px) {
+  .card-nav {
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: -0.5rem 0.25rem 0;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .card-nav-btn {
+    flex: 0 0 auto;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    font-size: 1.25rem;
+    color: #f5f5f5;
+    background: rgba(27, 27, 27, 0.75);
+    border: 2px solid #f5f5f5;
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card-nav-btn:disabled {
+    opacity: 0.3;
+  }
+  .card-nav-btn--next:not(:disabled) {
+    color: #06103b;
+    background: #7dd4fc;
+    border-color: #7dd4fc;
+  }
+  .card-nav-btn.pulse {
+    animation: cardNavPulse 1.4s ease-in-out infinite;
+  }
+  .card-nav-mid {
+    flex: 1;
+    text-align: center;
+  }
+  .card-nav-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .card-nav-dots span {
+    width: 0.625rem;
+    height: 0.625rem;
+    background: rgba(245, 245, 245, 0.3);
+    transform: skewX(-20deg);
+    transition: background 0.2s ease, width 0.2s ease;
+  }
+  .card-nav-dots span.on {
+    width: 1.5rem;
+    background: #7dd4fc;
+  }
+  .card-nav-label {
+    margin-top: 0.375rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.15rem;
+    color: #9fb8ff;
+  }
+}
+@keyframes cardNavPulse {
+  0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(125, 212, 252, 0.6); }
+  50% { transform: translateX(0.25rem); box-shadow: 0 0 0 0.625rem rgba(125, 212, 252, 0); }
+}
+
+@keyframes diagIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-20deg) translateY(var(--off)) translateX(35vw);
+  }
+}
 @keyframes float {
   0%, 100% {
     transform: translate(-50%, -50%) translateY(0);
   }
   50% {
-    transform: translate(-50%, -50%) translateY(-40px);
+    transform: translate(-50%, -50%) translateY(-2.5rem);
   }
 }
 
@@ -192,21 +335,26 @@ body {
 }
 
 @media (max-width: 900px) {
+  .home-container {
+    height: 100vh;
+    height: 100dvh;
+  }
   .home-image {
-    top: 34%;
+    top: 26%;
     left: 50%;
     max-width: 60%;
-    max-height: 30%;
+    max-height: 28%;
   }
 
   .home-buttons {
-    top: 72%;
+    top: 63%;
     left: 0;
     right: 0;
+    gap: 0.5rem;
     align-items: center;
   }
   .home-buttons button {
-    padding: 8px 14px;
-    font-size: 3.6rem;
+    padding: 0.25rem 0.875rem;
+    font-size: clamp(2.4rem, 8vh, 3.6rem);
   }
 }
