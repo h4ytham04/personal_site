@@ -50,7 +50,7 @@ const CAREER_DETAILS = {
     progress: '3/3',
     rows: [
       { index: '01', title: 'Patent Examiner (Computer Science)', status: 'Oct 2026 – Present' },
-      { index: '02', title: 'Business Operations Associate — CarMax', status: 'Nov 2024 – Present' },
+      { index: '02', title: 'Business Operations Associate — CarMax', status: 'Nov 2024 – Oct 2026' },
       { index: '03', title: 'Healthcare Application Developer — Penn State Health', status: 'Oct 2025 – May 2026' },
     ],
     bullets: [

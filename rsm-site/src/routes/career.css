@@ -561,6 +561,15 @@
   }
   .career-edu-emblem-img {
     max-width: 28vw !important;
+    filter: drop-shadow(0 0 0.25rem #4741f4) drop-shadow(0 0 0.625rem #031ff4);
+  }
+  .career-edu-emblem > .career-edu-emblem-img:hover,
+  .career-paper-item:hover .career-edu-emblem-img {
+    filter: drop-shadow(0 0 0.25rem #4741f4) drop-shadow(0 0 0.625rem #031ff4);
+    transform: none;
+  }
+  .career-paper-item:hover {
+    transform: none;
   }
 
   .career-hints {
